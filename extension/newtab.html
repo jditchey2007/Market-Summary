@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+<header class="top">
+  <div class="when"><span id="date"></span><span id="status" class="pill"></span></div>
+  <form id="search" role="search"><input id="q" type="search" placeholder="Search the web" aria-label="Search the web" autocomplete="off"></form>
+  <div class="upd"><span id="updated">Loading live prices</span><button id="refresh" type="button" title="Refresh prices">Refresh</button><a href="options.html" title="Settings">Settings</a></div>
+</header>
+
+<section class="hero">
+  <div class="field">
+    <div class="idx">
+      <span class="lbl">S&amp;P 500</span>
+      <span id="spx" class="big">&nbsp;</span>
+      <span id="spxchg" class="chg"></span>
+    </div>
+    <p id="regime" class="regime"></p>
+    <h1 id="headline">Reading the market</h1>
+    <p id="summary" class="summary"></p>
+    <p id="briefmeta" class="meta"></p>
+  </div>
+  <div class="chartbox">
+    <div class="periods" id="periods"></div>
+    <svg id="spxchart" role="img" aria-label="S&amp;P 500 over the past year with its 50-day and 200-day averages"></svg>
+  </div>
+</section>
+
+<section class="strip" id="strip" aria-label="Major markets"></section>
+
+<main class="cols">
+  <article id="brief" class="brief">
+    <h2>Today's read</h2>
+    <p class="meta">An in-depth brief, researched and written each weekday before the open.</p>
+    <div id="brief-body"><p class="muted">Loading the brief</p></div>
+  </article>
+
+  <aside id="live" class="live">
+    <h2>Live signals</h2>
+    <p class="meta">Computed in this tab from live prices, every time you open it.</p>
+    <div id="live-body"><p class="muted">Loading live prices</p></div>
+  </aside>
+</main>
+
+<footer>
+  <p>Prices from Yahoo Finance and may be delayed; they refresh each minute while the market is open. Market information, not personal financial advice.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="signals.js"></script>
+<script src="newtab.js"></script>
+</body>
+</html>

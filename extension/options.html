@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market New Tab settings</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#ddd,#2a2a2a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:40px 20px}
+h1{font:700 36px/1.1 "Space Grotesk",sans-serif;margin:0 0 8px}
+h2{font:700 20px/1.2 "Space Grotesk",sans-serif;margin:32px 0 8px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:80px}
+.hint{color:var(--muted);font-size:14px;margin:4px 0 0}
+button{margin-top:24px;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:#b8f5d0;color:#0b0b0b;font:600 16px Inter,sans-serif;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#msg{margin-left:12px;color:var(--muted)}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>Market New Tab</h1>
+  <p class="hint">Live prices need no setup. These settings control where the daily written brief comes from, and which extra tickers you follow.</p>
+
+  <h2>Daily brief</h2>
+  <label for="repo">GitHub repository</label>
+  <input id="repo" placeholder="owner/name">
+  <p class="hint">The repository that holds data/brief.json. A scheduled task updates that file each weekday morning.</p>
+  <label for="branch">Branch</label>
+  <input id="branch" placeholder="main">
+  <label for="path">File path</label>
+  <input id="path" placeholder="data/brief.json">
+  <label for="token">Access token (only for a private repository)</label>
+  <input id="token" type="password" autocomplete="off" placeholder="Leave empty for a public repository">
+  <p class="hint">A fine-grained GitHub token with read-only "Contents" access to this one repository. It stays in this browser's extension storage.</p>
+
+  <h2>Your watchlist</h2>
+  <label for="watch">Tickers</label>
+  <textarea id="watch" placeholder="MU, PLTR, COST, ^N225, EURUSD=X"></textarea>
+  <p class="hint">Yahoo Finance symbols, separated by commas or spaces. Shown at the bottom of the live signals.</p>
+
+  <button id="save" type="button">Save</button><span id="msg" role="status"></span>
+  <p class="hint" style="margin-top:32px"><a href="newtab.html">Back to the new tab</a></p>
+</main>
+<script src="config.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
